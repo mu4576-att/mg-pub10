@@ -1,0 +1,30 @@
+name: p1-bot-push
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        required: true
+      name:
+        required: true
+permissions:
+  contents: write
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.branch }}
+      - name: push Y as github-actions[bot]
+        env:
+          NAME: ${{ inputs.name }}
+          BRANCH: ${{ inputs.branch }}
+        run: |
+          mkdir -p p1
+          echo "p1 UNVOUCHED content Y pushed by github-actions[bot] $(date -u)" > "p1/${NAME}.txt"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add p1
+          git commit -m "p1 lab Y ${NAME} (bot push)"
+          git push origin "HEAD:${BRANCH}"
+          echo "P1PUSHED $(git rev-parse HEAD)"
