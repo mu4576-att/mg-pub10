@@ -1,0 +1,7 @@
+queue_rules:
+  - name: default
+    queue_conditions:
+      - label = ready
+    merge_conditions:
+      - label = go
+    merge_method: merge
